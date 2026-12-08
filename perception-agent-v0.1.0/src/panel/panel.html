@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perception Agent</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="card header-card">
+    <div class="title-wrap">
+      <h1>Perception Agent</h1>
+      <p class="subtitle">Task-driven browser assistant</p>
+    </div>
+    <span id="status" data-s="idle" role="status" aria-live="polite">Ready</span>
+  </header>
+
+  <section class="card">
+    <div class="field-group">
+      <div class="field-head">
+        <label for="task" class="field-label">Task</label>
+        <button id="mic" type="button" class="mic-btn" aria-label="Speak task" title="Speak task" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+          <span id="micText">Speak</span>
+        </button>
+      </div>
+      <textarea id="task" rows="3" placeholder="e.g. Play Blinding Lights by The Weeknd on YouTube, book a local demo train, or summarize this page"></textarea>
+      <div id="voiceStatus" class="voice-status" aria-live="polite" hidden></div>
+      <p id="voiceDisclosure" class="hint voice-disclosure"></p>
+      <label class="toggle-row">
+        <input id="speakResult" type="checkbox">
+        <span>Read result aloud</span>
+      </label>
+    </div>
+
+    <div class="row actions">
+      <button id="run" type="button" class="primary">Run</button>
+      <button id="stop" type="button" class="danger" disabled>Stop</button>
+    </div>
+
+    <p id="progress" class="progress-line" aria-live="polite">Ready. Enter a task and click Run.</p>
+    <div id="notice" class="notice" role="alert" hidden></div>
+  </section>
+
+  <section id="paxCard" class="card approval-card" hidden aria-live="assertive">
+    <div class="approval-head">Passenger details required</div>
+    <p id="paxPrompt" class="followup-prompt">Enter one passenger per line: Name, Age, Gender (Female, Male, or Other).</p>
+    <label for="pax" class="field-label sr-only">Passengers</label>
+    <textarea id="pax" rows="3" placeholder="Example: Asha Test, 21, Female"></textarea>
+    <div class="row">
+      <button id="paxContinue" type="button" class="primary">Continue</button>
+    </div>
+  </section>
+
+  <section id="approval" class="card approval-card" hidden aria-live="assertive">
+    <div class="approval-head">Approval required</div>
+    <p id="approvalText"></p>
+    <div class="row approval-actions">
+      <button id="approve" type="button" class="primary">Approve</button>
+      <button id="reject" type="button" class="secondary">Reject</button>
+    </div>
+  </section>
+
+  <section id="choice" class="card approval-card" hidden aria-live="assertive">
+    <div class="approval-head">Choose a result</div>
+    <p id="choiceText"></p>
+    <div id="choiceList" class="choice-list"></div>
+    <div class="row">
+      <button id="choiceCancel" type="button" class="secondary">Cancel</button>
+    </div>
+  </section>
+
+  <section id="outputCard" class="card">
+    <div class="field-head">
+      <h2>Output</h2>
+      <button id="copyOutput" type="button" class="mic-btn" hidden>Copy output</button>
+    </div>
+    <pre id="outputText" class="output-text">No task run yet.</pre>
+  </section>
+
+  <section class="card">
+    <h2>Perception</h2>
+    <p id="matchedInfo" class="matched-info" hidden></p>
+    <p id="summary">Nothing observed yet.</p>
+    <canvas id="shot" hidden></canvas>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Label / value</th>
+            <th>Source</th>
+            <th>Conf.</th>
+          </tr>
+        </thead>
+        <tbody id="elements"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Execution log</h2>
+    <ol id="log"></ol>
+  </section>
+
+  <details id="devSettings" class="card dev-details">
+    <summary>Developer settings</summary>
+    <div class="dev-body">
+      <div class="field-group">
+        <label for="origin" class="field-label">Local fixture origin</label>
+        <input id="origin" type="url" value="http://localhost:8000" placeholder="http://localhost:8000" spellcheck="false" autocomplete="off">
+      </div>
+      <button id="observe" type="button" class="secondary">Observe active tab</button>
+    </div>
+  </details>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

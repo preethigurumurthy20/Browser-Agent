@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Demo Shop (TEST)</title>
+  <style>
+    body{font:15px system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#0f172a}
+    .warn{background:#fef3c7;padding:8px 10px;border-radius:6px}
+    .search-row{display:flex;gap:8px;margin:12px 0}
+    input,button{font:inherit;padding:7px 10px}
+    input{flex:1}
+    .grid{display:grid;gap:10px;margin:12px 0}
+    .card{border:1px solid #cbd5e1;border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .specs{color:#475569;font-size:13px;margin:4px 0}
+    [hidden]{display:none}
+  </style>
+</head>
+<body>
+  <h1>Demo Shop</h1>
+  <p class="warn">TEST SITE. Simulated catalog and cart. No real orders or payments.</p>
+
+  <form id="shopForm" class="search-row">
+    <label for="shopQuery" style="position:absolute;left:-9999px">Search products</label>
+    <input id="shopQuery" placeholder="Search products (e.g. laptop, headphones)">
+    <button id="shopSearch" type="submit">Search</button>
+  </form>
+
+  <section id="shopResultsSection" hidden>
+    <h2>Matching products</h2>
+    <div id="shopResults" class="grid"></div>
+  </section>
+
+  <section id="cartSection" hidden>
+    <h2>Cart</h2>
+    <ul id="cartItems"></ul>
+    <p id="cartTotal"></p>
+    <button id="placeOrder" type="button">Place test order</button>
+  </section>
+
+  <section id="orderSection" hidden>
+    <h2>Order placed (test)</h2>
+    <p id="orderConfirm"></p>
+  </section>
+
+  <script src="shop.js"></script>
+</body>
+</html>

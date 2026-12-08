@@ -1,0 +1,14 @@
+{
+  "name": "perception-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "e2e": "node tests/e2e.mjs",
+    "demo": "python3 -m http.server 8000 -d demo"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}

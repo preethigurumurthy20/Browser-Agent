@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Demo Rail (TEST)</title>
+<style>body{font:15px system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#0f1f3d}label{display:block;margin:8px 0}input,select,button{font:inherit;padding:6px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #ccd;padding:8px}.warn{background:#fef3c7;padding:8px;border-radius:6px}[hidden]{display:none}</style></head>
+<body>
+<h1>Demo Rail</h1>
+<p class="warn">TEST SITE. Simulated trains. No real tickets or payments.</p>
+<section id="s1"><h2>Search</h2>
+<label>From <input id="from"></label><label>To <input id="to"></label><label>Journey date <input id="date" type="date"></label>
+<label>Passengers <input id="count" type="number" min="1" max="6"></label>
+<label>Class <select id="class"><option value="">Choose</option><option value="SL">Sleeper (SL)</option><option value="3A">AC 3 Tier (3A)</option><option value="2A">AC 2 Tier (2A)</option></select></label>
+<button id="search">Search trains</button></section>
+<section id="s2" hidden><h2>Available trains</h2><table><tbody id="results"></tbody></table></section>
+<section id="s3" hidden><h2>Traveller details</h2><div id="rows"></div><button id="review">Continue</button></section>
+<section id="s4" hidden><h2>Review</h2><p id="summary"></p><button id="confirm">Confirm test booking</button></section>
+<section id="s5" hidden><h2>Booked (test)</h2><p id="ticket"></p></section>
+<script src="demo.js"></script>
+</body></html>

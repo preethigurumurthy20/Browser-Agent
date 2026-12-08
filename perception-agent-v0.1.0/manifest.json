@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "On-Device Perception Agent",
+  "version": "0.1.0",
+  "description": "Observes a page, fuses DOM and local vision, and runs verified actions with user approval. No data leaves the device.",
+  "minimum_chrome_version": "116",
+  "permissions": ["scripting", "sidePanel", "tabs", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": { "default_title": "Open Perception Agent" },
+  "side_panel": { "default_path": "src/panel/panel.html" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self'"
+  }
+}
